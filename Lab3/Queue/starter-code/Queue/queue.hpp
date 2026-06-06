@@ -1,7 +1,7 @@
 /**
  * @file queue.hpp
- * @author 
- * @data
+ * @author Sankalpa Bhayya
+ * @data 6 June 2026
  * @Array Based Circular Queue implementation in C++
  */
 #ifndef QUEUE_HPP
@@ -33,6 +33,7 @@ class Queue
 //=============================================================
 //Please define/implement the required methods below this line
 //=============================================================
+// Constructor that take capacity as paramenter
 template <typename T>
 Queue<T>::Queue(int capacity){
 	this->capacity = capacity;
@@ -41,21 +42,22 @@ Queue<T>::Queue(int capacity){
 	front = 0;
 	rear = 0;
 }
+//the destructor function to prevent memory leaks
 template <typename T>
 Queue<T>:: ~Queue(){
 	delete[] array;
 }
-
+// function to check if it is empty or not
 template <typename T>
 bool Queue<T>::isEmpty() const{
 	return size == 0;
 }
-
+// function to know if it full
 template <typename T>
 bool Queue<T>::isFull() const{
 	return size == capacity;
 }
-
+//it helps deque and remove the element 
 template <typename T>
 T Queue<T>:: dequeue(){
 	if (isEmpty()) throw std::runtime_error("Queue is Empty");
@@ -64,7 +66,7 @@ T Queue<T>:: dequeue(){
 	size --;
 	return temp;}
 }
-
+// takes a data of the templated type and adds it to the back of the queue
 template <typename T>
 void Queue<T>::enqueue(T data){
 	if(isFull()) throw std::runtime_error("Queue is Full");
@@ -74,14 +76,7 @@ void Queue<T>::enqueue(T data){
 	size++;
 }
 }
-
-
-
-
-
-
-
-
+// The end
 //=============================================================
 //Do not write any code below this line
 #endif
