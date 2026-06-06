@@ -4,6 +4,66 @@
  * @description 
  * @date
  */
+
+
+
+
+
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+/**
+ * @file 
+ * @author 
+ * @description 
+ * @date
+ */
+
+
+
+
+
+
+
 #ifndef MY_STACK_H
 #define MY_STACK_H
 #include<iostream>
@@ -11,6 +71,7 @@
 #include<exception>
 #include<ctype.h>
 #include<cmath>
+using namespace std;
 //===========================================================================
 //Helper function that checks if the parameter is an operator or not
 bool isOperator(char ch)
@@ -60,17 +121,25 @@ public:
 		return stack_top==-1;
 	}
 
+	bool isFull(){
+		return stack_top == capacity-1;
+	}
+
 	void push(const E& elem){
-		S[++stack_top] = elem;
+		if(!isFull()){
+		S[++stack_top] = elem;}
+		else throw runtime_error("List is Full!");
 	}
 
 	void pop(){
 		if(!isEmpty()){
 			stack_top--;}
+		else throw runtime_error("List is Empty!");
 	}
 
 	const E& top() const{
-		return S[stack_top];
+		if(!isEmpty()) return S[stack_top];
+		else throw runtime_error("List is Empty!");
 	}
 
 	int size() const{
@@ -81,13 +150,13 @@ public:
 };
 
 bool isBalanced(string expr){
-		stk = MyStack();
+		MyStack<char> stk = MyStack<char>();
 		for(char c: expr){
-			if(c = '('){
+			if(c =='('){
 				stk.push('(');
 			}
-			else if(c = ')'){
-				if(isEmpty()) return false;
+			else if(c ==')'){
+				if(stk.isEmpty()) return false;
 				stk.pop();
 			}
 		}
@@ -96,19 +165,85 @@ bool isBalanced(string expr){
 	}
 
 string infix2postfix(string infix){
-	stk = MyStack();
-	sting postfix;
+	MyStack<char> stk;
+	string postfix;
+	postfix = "";
 	for(char c: infix){
 		if (c == '('){
 			stk.push(c);
 		}
-		if(isOperator(c)){
-			postfix += stk.top();
-			stk.pop();
+
+		else if (c >= '0' && c <= '9'){
+			postfix+=c;
 		}
+
+		else if(isOperator(c)){
+			while(!stk.isEmpty() && stk.top()!= '(' && isgeq(stk.top(),c) )
+			{postfix += stk.top();
+			stk.pop();}
+			stk.push(c);
+		}
+		else if(c==')'){
+			while(!stk.isEmpty() && stk.top()!= '('){
+			postfix+= stk.top();
+			stk.pop();}
+			if(!stk.isEmpty()) stk.pop();
+		}
+
+		
 	}
 
+	while(!stk.isEmpty()){
+		postfix+=stk.top();
+		stk.pop();
+	}
+
+	return postfix;
+
 }
+
+
+float evaluate(string postfix){
+	float tmp1, tmp2, result;
+	MyStack<float> stk;
+	for(char c:postfix){
+		if (c >= '0' && c <= '9'){
+			int num = int(c)-48;
+			stk.push(num);
+		}
+		else if(isOperator(c)){
+			tmp1 = stk.top();
+			stk.pop();
+
+			tmp2 = stk.top();
+			stk.pop();
+
+			result = 0;
+
+			if (c =='+') {
+                result = tmp2 + tmp1;
+            }
+            else if (c== '-') {
+                result = tmp2 - tmp1;
+            }
+            else if (c == '*') {
+                result= tmp2 * tmp1;
+            }
+            else if (c == '/') {
+                result=tmp2/tmp1;
+            }
+            else if(c == '^'){
+    result = pow(tmp2, tmp1);
+}
+            
+            // Push the result back onto the stack
+            stk.push(result);
+		}
+	}
+	return stk.top();
+}
+
+
 
 //=============================================
 //Do Not write code below this line
